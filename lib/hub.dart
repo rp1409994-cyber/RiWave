@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:youtube_explode_dart/youtube_explode_dart.dart';
-import 'yt_audio.dart';
+import 'saavn.dart';
 
 String fmtDur(Duration d) => '${d.inMinutes.remainder(60).toString().padLeft(2, '0')}:${d.inSeconds.remainder(60).toString().padLeft(2, '0')}';
 
@@ -13,12 +12,16 @@ class Song {
   final int dur;
   const Song({required this.id, required this.title, required this.artist, required this.thumb, this.dur = 0});
   Map<String, dynamic> toJson() => {'id': id, 't': title, 'a': artist, 'img': thumb, 'd': dur};
-  factory Song.fromJson(Map<String, dynamic> j) => Song(id: j['id'] ?? '', title: j['t'] ?? 'Unknown', artist: j['a'] ?? '', thumb: j['img'] ?? '', dur: j['d'] ?? 0);
+  factory Song.fromJson(Map j) => Song(
+      id: (j['id'] ?? '').toString(),
+      title: (j['t'] ?? 'Unknown').toString(),
+      artist: (j['a'] ?? '').toString(),
+      thumb: (j['img'] ?? '').toString(),
+      dur: j['d'] is int ? j['d'] as int : int.tryParse('${j['d']}') ?? 0);
 }
 
 class MusicHub extends ChangeNotifier {
   final player = AudioPlayer();
-  final yt = YoutubeExplode();
   List<Song> queue = [], liked = [];
   Map<String, List<Song>> playlists = {};
   int index = -1, _req = 0;
@@ -34,9 +37,9 @@ class MusicHub extends ChangeNotifier {
   Future<void> _load() async {
     final p = await SharedPreferences.getInstance();
     final l = p.getString('rw_liked');
-    if (l != null) liked = (jsonDecode(l) as List).map((e) => Song.fromJson(e)).toList();
+    if (l != null) liked = (jsonDecode(l) as List).map((e) => Song.fromJson(e as Map)).toList();
     final pl = p.getString('rw_playlists');
-    if (pl != null) playlists = (jsonDecode(pl) as Map<String, dynamic>).map((k, v) => MapEntry(k, (v as List).map((e) => Song.fromJson(e)).toList()));
+    if (pl != null) playlists = (jsonDecode(pl) as Map<String, dynamic>).map((k, v) => MapEntry(k, (v as List).map((e) => Song.fromJson(e as Map)).toList()));
     notifyListeners();
   }
 
@@ -47,8 +50,8 @@ class MusicHub extends ChangeNotifier {
   }
 
   Future<List<Song>> search(String q) async {
-    final res = await yt.search.search(q);
-    return res.take(20).map((v) => Song(id: v.id.value, title: v.title, artist: v.author, thumb: v.thumbnails.highResUrl, dur: v.duration?.inSeconds ?? 0)).toList();
+    final res = await saavnSearch(q);
+    return res.map((j) => Song.fromJson(j as Map)).toList();
   }
 
   Future<void> playQueue(List<Song> list, int i) async { queue = List<Song>.from(list); index = i; await _play(); }
@@ -61,10 +64,11 @@ class MusicHub extends ChangeNotifier {
     loading = true; error = null; notifyListeners();
     try {
       await player.stop();
-      final tag = MediaItem(id: song.id, title: song.title, artist: song.artist, artUri: Uri.tryParse(song.thumb));
-      final ok = await loadSongAudio(player, song.id, tag, () => req != _req);
+      final url = await saavnStreamUrl(song.id, song.title);
       if (req != _req) return;
-      if (!ok) throw Exception('Stream load nahi hua, Retry dabayein');
+      final tag = MediaItem(id: song.id, title: song.title, artist: song.artist, artUri: Uri.tryParse(song.thumb));
+      await player.setAudioSource(AudioSource.uri(Uri.parse(url), tag: tag));
+      if (req != _req) return;
       loading = false; notifyListeners();
       await player.play();
     } catch (e) {
