@@ -1,0 +1,28 @@
+name: Build RiWave APK
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: |
+          flutter create /tmp/s --platforms=android --org com.riwave --project-name riwave
+          cp -r /tmp/s/android ./android
+          python3 patch_android.py
+          flutter pub get
+          flutter build apk --release --split-per-abi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: riwave-apks
+          path: build/app/outputs/flutter-apk/*.apk
