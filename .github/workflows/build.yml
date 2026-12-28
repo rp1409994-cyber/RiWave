@@ -27,8 +27,9 @@ jobs:
           if [ -n "$NDK" ]; then sed -i "s/flutter\.ndkVersion/\"$NDK\"/g" android/app/build.gradle.kts android/app/build.gradle 2>/dev/null || true; fi
           python3 patch_android.py
           flutter pub get
-          flutter pub add --dev flutter_launcher_icons
-          dart run flutter_launcher_icons
+          command -v convert >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          rm -rf android/app/src/main/res/mipmap-anydpi*
+          for x in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do d="android/app/src/main/res/mipmap-${x%:*}"; mkdir -p "$d"; convert riwave.png -resize "${x#*:}x${x#*:}!" "PNG:$d/ic_launcher.png"; done
           flutter build apk --release --split-per-abi --dart-define=APP_VER=$VER
       - uses: actions/upload-artifact@v4
         with:
