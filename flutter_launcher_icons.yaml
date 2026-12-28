@@ -1,0 +1,6 @@
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "riwave.png"
+  adaptive_icon_background: "#F5F7FA"
+  adaptive_icon_foreground: "riwave.png"
