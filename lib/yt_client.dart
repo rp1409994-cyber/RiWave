@@ -23,7 +23,7 @@ Future<YtStream?> fetchYtClient(String id, String name, String ver, String idHdr
     final data = jsonDecode(await rs.transform(utf8.decoder).join());
     final sd = data is Map<String, dynamic> ? data['streamingData'] : null;
     if (sd is! Map<String, dynamic>) return null;
-    final list = >[];
+    final list = [];
     for (final k in ['adaptiveFormats', 'formats']) {
       final raw = sd[k];
       if (raw is List) {
