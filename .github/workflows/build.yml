@@ -19,8 +19,10 @@ jobs:
       - run: |
           flutter create /tmp/s --platforms=android --org com.riwave --project-name riwave
           cp -r /tmp/s/android ./android
+          NDK=$(ls /usr/local/lib/android/sdk/ndk 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$NDK" ]; then sed -i "s/flutter\.ndkVersion/\"$NDK\"/g" android/app/build.gradle.kts android/app/build.gradle 2>/dev/null || true; fi
           python3 patch_android.py
-          flutter pub upgrade
+          flutter pub get
           flutter pub add --dev flutter_launcher_icons
           dart run flutter_launcher_icons
           flutter build apk --release --split-per-abi
