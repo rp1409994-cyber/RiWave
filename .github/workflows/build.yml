@@ -20,7 +20,7 @@ jobs:
           flutter create /tmp/s --platforms=android --org com.riwave --project-name riwave
           cp -r /tmp/s/android ./android
           python3 patch_android.py
-          flutter pub get
+          flutter pub upgrade
           flutter pub add --dev flutter_launcher_icons
           dart run flutter_launcher_icons
           flutter build apk --release --split-per-abi
