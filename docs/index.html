@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RiWave — Free Ad-Free Music App by Rishabh</title>
+<meta name="description" content="Download RiWave APK for Android & PC Emulator. Ad-free, low-data music app developed by Rishabh.">
+<meta name="author" content="Rishabh"><link rel="icon" href="icon.png">
+<link rel="canonical" href="https://rp1409994-cyber.github.io/RiWave/">
+<!-- GSC_TAG -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RiWave","operatingSystem":"Android","applicationCategory":"MusicApplication","url":"https://rp1409994-cyber.github.io/RiWave/","author":{"@type":"Person","name":"Rishabh"},"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:radial-gradient(circle at top,#132248,#070b14 65%);color:#f1f5f9;min-height:100vh;display:flex;justify-content:center;padding:24px 15px}
+.w{max-width:520px;width:100%;text-align:center}.lg{width:84px;height:84px;border-radius:20px;margin-bottom:12px}
+h1{font-size:2rem;background:linear-gradient(90deg,#38bdf8,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#94a3b8;margin:6px 0 12px;font-size:.94rem}.ver{display:inline-block;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:#7dd3fc;font-size:.82rem;padding:4px 12px;border-radius:99px;margin-bottom:18px}
+.dl{display:flex;flex-direction:column;gap:11px;text-align:left;margin-bottom:20px}
+.c{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.c.b{border-color:rgba(56,189,248,.6);background:rgba(37,99,235,.14)}.tg{background:#0284c7;color:#fff;font-size:.66rem;padding:2px 6px;border-radius:5px;margin-left:5px}
+h3{font-size:.94rem;margin-bottom:3px}p{font-size:.79rem;color:#94a3b8;line-height:1.35}.sz{display:block;font-size:.74rem;color:#7dd3fc;margin-top:4px}
+.btn{flex-shrink:0;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:10px;font-size:.84rem}
+.btn.s{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin:18px 0}.f{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px}
+footer{margin-top:18px;font-size:.82rem;color:#64748b}footer a{color:#38bdf8;text-decoration:none}
+</style></head>
+<body><main class="w">
+<img class="lg" src="icon.png" alt="RiWave" onerror="this.style.display='none'">
+<h1>RiWave</h1><p class="sub">Ad-free, low-data music app.<br>Developed by <strong>Rishabh</strong>.</p>
+<div id="ver" class="ver">Latest Release • Free APK</div>
+<section class="dl">
+<div class="c b"><div><h3>Android Phones <span class="tg">RECOMMENDED</span></h3><p>Sabhi naye aur normal 64-bit phones ke liye (arm64-v8a).</p><span id="s1" class="sz">64-bit Mobile APK</span></div><a id="d1" class="btn" href="https://github.com/rp1409994-cyber/RiWave/releases/latest">Download</a></div>
+<div class="c"><div><h3>Older Android Phones</h3><p>Purane 32-bit phones ke liye, agar upar wala install na ho (armeabi-v7a).</p><span id="s2" class="sz">32-bit Mobile APK</span></div><a id="d2" class="btn s" href="https://github.com/rp1409994-cyber/RiWave/releases/latest">Download</a></div>
+<div class="c"><div><h3>PC / Laptop (Emulator &amp; Chromebook)</h3><p>BlueStacks, LDPlayer ya Chromebook ke liye (x86_64).</p><span id="s3" class="sz">PC Emulator APK</span></div><a id="d3" class="btn s" href="https://github.com/rp1409994-cyber/RiWave/releases/latest">Download</a></div>
+</section>
+<section class="g">
+<div class="f"><h3>100% Ad-Free</h3><p>Bina ads ke nonstop music.</p></div>
+<div class="f"><h3>Low Data</h3><p>Kam mobile data me fast streaming.</p></div>
+<div class="f"><h3>Playlists</h3><p>Liked songs aur custom playlists.</p></div>
+<div class="f"><h3>Bluetooth</h3><p>Lock-screen aur earphone controls.</p></div>
+</section>
+<footer>Created by <strong>Rishabh</strong> &bull; <a href="https://github.com/rp1409994-cyber/RiWave">GitHub</a> &bull; <a href="https://github.com/rp1409994-cyber/RiWave/releases">All Versions</a></footer>
+</main>
+<script>
+fetch('https://api.github.com/repos/rp1409994-cyber/RiWave/releases/latest').then(r=>r.json()).then(d=>{
+  if(!d.tag_name)return;
+  document.getElementById('ver').textContent='Latest Version: '+d.tag_name+' • Free APK';
+  [['arm64-v8a','d1','s1','64-bit Mobile'],['armeabi-v7a','d2','s2','32-bit Mobile'],['x86_64','d3','s3','PC Emulator']].forEach(([k,a,s,l])=>{
+    const f=(d.assets||[]).find(x=>x.name.includes(k));
+    if(f){document.getElementById(a).href=f.browser_download_url;document.getElementById(s).textContent=(f.size/1048576).toFixed(1)+' MB • '+l;}
+  });
+}).catch(()=>{});
+</script></body></html>

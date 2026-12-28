@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rp1409994-cyber.github.io/RiWave/sitemap.xml
