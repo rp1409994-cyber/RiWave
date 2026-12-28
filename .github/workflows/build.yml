@@ -3,6 +3,8 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,6 +19,8 @@ jobs:
           channel: stable
           cache: true
       - run: |
+          VER=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d'+' -f1)
+          echo "APP_VER=$VER" >> $GITHUB_ENV
           flutter create /tmp/s --platforms=android --org com.riwave --project-name riwave
           cp -r /tmp/s/android ./android
           NDK=$(ls /usr/local/lib/android/sdk/ndk 2>/dev/null | sort -V | tail -n 1)
@@ -25,8 +29,13 @@ jobs:
           flutter pub get
           flutter pub add --dev flutter_launcher_icons
           dart run flutter_launcher_icons
-          flutter build apk --release --split-per-abi
+          flutter build apk --release --split-per-abi --dart-define=APP_VER=$VER
       - uses: actions/upload-artifact@v4
         with:
           name: riwave-apks
           path: build/app/outputs/flutter-apk/*.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.APP_VER }}
+          name: RiWave v${{ env.APP_VER }}
+          files: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
