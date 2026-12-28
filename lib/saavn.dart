@@ -70,7 +70,7 @@ Future<String> saavnStreamUrl(String id, String title) async {
   }
   if (enc.isEmpty) throw Exception('Song link nahi mila');
   _encCache[id] = enc;
-  for (final br in ['128', '96']) {
+  for (final br in ['96', '160', '320']) {
     final res = await _getJson('https://www.jiosaavn.com/api.php?__call=song.generateAuthToken&url=${Uri.encodeQueryComponent(enc)}&bitrate=$br&api_version=4&_format=json&ctx=web6dot0&_marker=0');
     if (res is Map) {
       final auth = (res['auth_url'] ?? '').toString();

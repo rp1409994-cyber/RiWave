@@ -1,3 +1,4 @@
+import 'saavn_play.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
@@ -67,7 +68,7 @@ class MusicHub extends ChangeNotifier {
       final url = await saavnStreamUrl(song.id, song.title);
       if (req != _req) return;
       final tag = MediaItem(id: song.id, title: song.title, artist: song.artist, artUri: Uri.tryParse(song.thumb));
-      await player.setAudioSource(AudioSource.uri(Uri.parse(url), tag: tag));
+      await playSaavnUrl(player, url, song.id, tag, () => req != _req);
       if (req != _req) return;
       loading = false; notifyListeners();
       await player.play();
