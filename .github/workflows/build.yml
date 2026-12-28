@@ -31,6 +31,18 @@ jobs:
           rm -rf android/app/src/main/res/mipmap-anydpi*
           for x in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do d="android/app/src/main/res/mipmap-${x%:*}"; mkdir -p "$d"; convert riwave.png -resize "${x#*:}x${x#*:}!" "PNG:$d/ic_launcher.png"; done
           flutter build apk --release --split-per-abi --dart-define=APP_VER=$VER
+      - name: Sign Release APKs
+        env:
+          KS_B64: ${{ secrets.RIWAVE_KEY_B64 }}
+          KS_PASS: ${{ secrets.RIWAVE_KEY_PASS }}
+        run: |
+          echo "$KS_B64" | tr -d '[:space:]' | base64 -d > /tmp/riwave.jks
+          S=$(ls /usr/local/lib/android/sdk/build-tools/*/apksigner | sort -V | tail -n 1)
+          for f in build/app/outputs/flutter-apk/*.apk; do
+            "$S" sign --ks /tmp/riwave.jks --ks-type PKCS12 --ks-key-alias riwave --ks-pass env:KS_PASS --key-pass env:KS_PASS "$f"
+            "$S" verify "$f"
+          done
+          rm -f /tmp/riwave.jks
       - uses: actions/upload-artifact@v4
         with:
           name: riwave-apks
