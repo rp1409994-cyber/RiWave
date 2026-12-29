@@ -1,3 +1,5 @@
+import 'dart:io';
+import 'downloads.dart';
 import 'saavn_play.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -22,7 +24,9 @@ class Song {
 }
 
 class MusicHub extends ChangeNotifier {
-  final player = AudioPlayer();
+  final eq = AndroidEqualizer();
+  final loudness = AndroidLoudnessEnhancer();
+  late final AudioPlayer player = Platform.isAndroid ? AudioPlayer(audioPipeline: AudioPipeline(androidAudioEffects: [eq, loudness])) : AudioPlayer();
   List<Song> queue = [], liked = [];
   Map<String, List<Song>> playlists = {};
   int index = -1, _req = 0;
@@ -65,10 +69,16 @@ class MusicHub extends ChangeNotifier {
     loading = true; error = null; notifyListeners();
     try {
       await player.stop();
-      final url = await saavnStreamUrl(song.id, song.title);
-      if (req != _req) return;
       final tag = MediaItem(id: song.id, title: song.title, artist: song.artist, artUri: Uri.tryParse(song.thumb));
-      await playSaavnUrl(player, url, song.id, tag, () => req != _req);
+      final local = await DownloadMgr.instance.filePath(song.id);
+      if (req != _req) return;
+      if (local != null) {
+        await player.setAudioSource(AudioSource.file(local, tag: tag));
+      } else {
+        final url = await saavnStreamUrl(song.id, song.title);
+        if (req != _req) return;
+        await playSaavnUrl(player, url, song.id, tag, () => req != _req);
+      }
       if (req != _req) return;
       loading = false; notifyListeners();
       await player.play();
