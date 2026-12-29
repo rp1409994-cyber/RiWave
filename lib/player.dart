@@ -1,3 +1,8 @@
+import 'ringtone.dart';
+import 'downloads.dart';
+import 'equalizer.dart';
+import 'sleep_timer.dart';
+import 'share_song.dart';
 import 'package:flutter/material.dart';
 import 'hub.dart';
 import 'screens.dart';
@@ -198,6 +203,20 @@ class NowPlayingPage extends StatelessWidget {
                     IconButton(icon: const Icon(Icons.queue_music_rounded, color: Colors.white70), onPressed: () => _queue(context)),
                     IconButton(icon: Icon(hub.loopOne ? Icons.repeat_one_rounded : Icons.repeat_rounded, color: hub.loopOne ? const Color(0xFF38BDF8) : Colors.white54), onPressed: hub.toggleLoop),
                   ]),
+            const SizedBox(height: 6),
+            Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+              DownloadBtn(song: s),
+              IconButton(icon: const Icon(Icons.equalizer_rounded, color: Colors.white70), onPressed: () => openEqualizer(context, hub)),
+              AnimatedBuilder(
+                animation: SleepTimerMgr.instance,
+                builder: (_, __) => IconButton(
+                  icon: Icon(Icons.bedtime_rounded, color: SleepTimerMgr.instance.active ? const Color(0xFF38BDF8) : Colors.white70),
+                  onPressed: () => openSleepTimer(context, hub),
+                ),
+              ),
+              IconButton(icon: const Icon(Icons.content_cut_rounded, color: Colors.white70), tooltip: 'Ringtone Cutter', onPressed: () => openRingtoneCutter(context, hub, s)),
+              IconButton(icon: const Icon(Icons.share_rounded, color: Colors.white70), onPressed: () => shareSongSheet(context, s)),
+            ]),
                 ]),
               ),
             ),
